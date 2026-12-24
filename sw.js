@@ -1,6 +1,6 @@
 // L'app s'ouvre hors ligne : ses fichiers en réseau d'abord, les affiches en cache d'abord.
 // À chaque modification du site, augmenter SHELL_CACHE.
-const SHELL_CACHE = 'webflix-v12';
+const SHELL_CACHE = 'webflix-v13';
 const POSTER_CACHE = 'webflix-posters-v3';
 const POSTER_HOSTS = ['images.metahub.space', 'live.metahub.space', 'm.media-amazon.com', 'upload.wikimedia.org', 'thumb.wikimedia.org'];
 // Les réponses opaques sont parfois comptabilisées comme plusieurs Mo chacune.
@@ -49,6 +49,8 @@ async function networkFirst(request) {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  // Ne pas masquer une déconnexion avec une icône en cache, ni garder les tests uniques.
+  if (url.searchParams.has('wf-check')) return;
   if (POSTER_HOSTS.includes(url.hostname)) event.respondWith(posterFirst(event.request));
   else if (url.origin === self.location.origin) event.respondWith(networkFirst(event.request));
 });

@@ -1,0 +1,32 @@
+[Adblock Plus 2.0]
+! Title: Webflix — protection Safari
+! Expires: 1 day
+! Version: 2026122401
+! Webflix. Aucun script injecté. Filtrage limité au domaine de l'application.
+||mehdioptimisationtrash-cyber.github.io/webflix/icons/icon.svg?wf-check=1&$image
+*$popup,domain=mehdioptimisationtrash-cyber.github.io
+||feafree.org^$domain=mehdioptimisationtrash-cyber.github.io
+||bittenjuxtaposition.com^$domain=mehdioptimisationtrash-cyber.github.io
+||connatix.com^$domain=mehdioptimisationtrash-cyber.github.io
+||imasdk.googleapis.com^$domain=mehdioptimisationtrash-cyber.github.io
+||ads-twitter.com^$domain=mehdioptimisationtrash-cyber.github.io
+||jwpltx.com^$domain=mehdioptimisationtrash-cyber.github.io
+||nresystems.com^$domain=mehdioptimisationtrash-cyber.github.io
+||holaraphraus.com^$domain=mehdioptimisationtrash-cyber.github.io
+||acscdn.com^$domain=mehdioptimisationtrash-cyber.github.io
+||adsco.re^$domain=mehdioptimisationtrash-cyber.github.io
+||displayvertising.com^$domain=mehdioptimisationtrash-cyber.github.io
+||essencereferencetummy.com^$domain=mehdioptimisationtrash-cyber.github.io
+||llvpn.com^$domain=mehdioptimisationtrash-cyber.github.io
+||s1q2105.com^$domain=mehdioptimisationtrash-cyber.github.io
+||unburntbourses.com^$domain=mehdioptimisationtrash-cyber.github.io
+||kqulinyfwbkyef.com^$domain=mehdioptimisationtrash-cyber.github.io
+||onmgaqjtedci.in^$domain=mehdioptimisationtrash-cyber.github.io
+||d3mzokty951c5w.cloudfront.net^$domain=mehdioptimisationtrash-cyber.github.io
+||d2pf0ys5xus6n.cloudfront.net^$domain=mehdioptimisationtrash-cyber.github.io
+||eartismadeofl.org^$domain=mehdioptimisationtrash-cyber.github.io
+||kindlynet.com^$domain=mehdioptimisationtrash-cyber.github.io
+||antsyunboned.com^$domain=mehdioptimisationtrash-cyber.github.io
+||ozotypealisp.com^$domain=mehdioptimisationtrash-cyber.github.io
+||sxlzbz.com^$domain=mehdioptimisationtrash-cyber.github.io
+||mortifiedpresident.com^$domain=mehdioptimisationtrash-cyber.github.io
