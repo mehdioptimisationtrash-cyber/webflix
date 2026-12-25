@@ -1,0 +1,59 @@
+name: Mise à jour du catalogue
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      short:
+        type: boolean
+        description: Essai sur six fiches
+        default: false
+
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false && github.event.repository.fork == false
+    runs-on: macos-15
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Préparer les outils
+        run: |
+          umask 077
+          mkdir "$RUNNER_TEMP/catalog"
+          python3 -m venv "$RUNNER_TEMP/env"
+          "$RUNNER_TEMP/env/bin/python" -m pip install -q --no-cache-dir --disable-pip-version-check 'beautifulsoup4>=4.12,<5' 'requests>=2.32,<3'
+      - name: Charger les données privées
+        env:
+          WEBFLIX_UPDATE_KEY: ${{ secrets.WEBFLIX_UPDATE_KEY }}
+        run: node .github/envelope.mjs prepare "$RUNNER_TEMP/catalog"
+      - name: Actualiser les fiches et contrôler les lecteurs
+        env:
+          LIMIT: ${{ inputs.short && '6' || '36' }}
+        run: |
+          cd "$RUNNER_TEMP/catalog"
+          umask 077
+          swiftc tools/IndexReaders.swift -o IndexReaders 2>compiler.log || { echo "Compilation impossible"; exit 1; }
+          "$RUNNER_TEMP/env/bin/python" tools/daily.py --limit "$LIMIT" 2>collector.log
+      - name: Chiffrer la mise à jour
+        env:
+          WEBFLIX_UPDATE_KEY: ${{ secrets.WEBFLIX_UPDATE_KEY }}
+        run: node .github/envelope.mjs publish "$RUNNER_TEMP/catalog"
+      - name: Publier uniquement les données chiffrées
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- updates.bin
+          git commit -m 'Actualiser le catalogue' -- updates.bin
+          gh auth setup-git
+          git push origin HEAD:main
