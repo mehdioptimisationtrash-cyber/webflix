@@ -1,6 +1,6 @@
 // Ce petit module est public. Il ne contient ni clé, ni adresse du catalogue.
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync, gunzipSync } from 'node:zlib';
@@ -38,6 +38,10 @@ function execute(action, folder) {
       writeFileSync(path, content, { mode: 0o600, flag: 'wx' });
     }
     writeFileSync(join(folder, 'state.json'), JSON.stringify(previous), { mode: 0o600, flag: 'wx' });
+    if (existsSync('.github/batch.bin')) {
+      const batch = open(readFileSync('.github/batch.bin'), keyFor(secret, 'batch'));
+      writeFileSync(join(folder, 'data/batch.json'), JSON.stringify(batch), { mode: 0o600, flag: 'wx' });
+    }
   } else if (action === 'publish') {
     const next = JSON.parse(readFileSync(join(folder, 'next.json'), 'utf8'));
     if (next.turn !== (previous.turn ?? 0) + 1 || !next.checked || !next.listings || !next.embeds ||
