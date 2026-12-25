@@ -8,6 +8,10 @@ on:
         type: boolean
         description: Essai sur six fiches
         default: false
+      batch_only:
+        type: boolean
+        description: Contrôler le lot déjà collecté sur Linux, sans consulter le catalogue distant
+        default: false
 
 concurrency:
   group: catalogue
@@ -19,7 +23,7 @@ permissions:
 jobs:
   refresh:
     if: github.ref == 'refs/heads/main' && github.event.repository.private == false && github.event.repository.fork == false
-    runs-on: macos-15
+    runs-on: ${{ inputs.batch_only && 'ubuntu-latest' || 'macos-15' }}
     timeout-minutes: 32
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -41,8 +45,13 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/catalog"
           umask 077
-          swiftc tools/IndexReaders.swift -o IndexReaders 2>compiler.log || { echo "Compilation impossible"; exit 1; }
-          "$RUNNER_TEMP/env/bin/python" tools/daily.py --limit "$LIMIT" --fallback 2>collector.log
+          if [[ "$RUNNER_OS" == "macOS" ]]; then
+            swiftc tools/IndexReaders.swift -o IndexReaders 2>compiler.log || { echo "Compilation impossible"; exit 1; }
+            mode=--fallback
+          else
+            mode=--batch-only
+          fi
+          "$RUNNER_TEMP/env/bin/python" tools/daily.py --limit "$LIMIT" "$mode" 2>collector.log
       - name: Chiffrer la mise à jour
         env:
           WEBFLIX_UPDATE_KEY: ${{ secrets.WEBFLIX_UPDATE_KEY }}
