@@ -1,8 +1,8 @@
 // L'app s'ouvre hors ligne : ses fichiers en réseau d'abord, les affiches en cache d'abord.
 // À chaque modification du site, augmenter SHELL_CACHE.
-const SHELL_CACHE = 'webflix-v20';
+const SHELL_CACHE = 'webflix-v21';
 const POSTER_CACHE = 'webflix-posters-v3';
-const POSTER_HOSTS = ['images.metahub.space', 'live.metahub.space', 'm.media-amazon.com', 'upload.wikimedia.org', 'thumb.wikimedia.org'];
+const POSTER_HOSTS = ['static.tvmaze.com', 'images.metahub.space', 'live.metahub.space', 'm.media-amazon.com', 'upload.wikimedia.org', 'thumb.wikimedia.org'];
 // Les réponses opaques sont parfois comptabilisées comme plusieurs Mo chacune.
 const MAX_POSTERS = 48;
 const SHELL = ["./","manifest.webmanifest","icons/icon.svg","icons/icon-180.png","icons/icon-512.png"];
